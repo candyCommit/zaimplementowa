@@ -17,6 +17,7 @@ public class ContentModerationRequest extends GenericRequest implements Serializ
 
     /**
      * 表明送审策略
+     * {@link io.github.doocs.im.constant.AuditNameType}
      */
     @JsonProperty("AuditName")
     private String auditName;
