@@ -54,34 +54,10 @@ public class AfterCreateGroupCallback {
     private List<MemberAccount> memberList;
 
     /**
-     * 用户建群时的自定义字段，这个字段默认是没有的，需要开通
+     * 用户建群/话题时的自定义字段，这个字段默认是没有的，需要开通
      */
     @JsonProperty("UserDefinedDataList")
     private List<UserDefinedDataItem> userDefinedDataList;
-
-    public static class UserDefinedDataItem {
-        @JsonProperty("Key")
-        private String key;
-
-        @JsonProperty("Value")
-        private Object value;
-
-        public String getKey() {
-            return key;
-        }
-
-        public void setKey(String key) {
-            this.key = key;
-        }
-
-        public Object getValue() {
-            return value;
-        }
-
-        public void setValue(Object value) {
-            this.value = value;
-        }
-    }
 
     public String getCallbackCommand() {
         return callbackCommand;
