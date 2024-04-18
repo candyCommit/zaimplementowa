@@ -23,7 +23,7 @@ public abstract class GenericResult {
      * 错误码，0为成功，其他为失败，错误码表：https://cloud.tencent.com/document/product/269/1671
      */
     @JsonProperty("ErrorCode")
-    private String errorCode;
+    private Integer errorCode;
 
     public String getActionStatus() {
         return actionStatus;
@@ -41,11 +41,11 @@ public abstract class GenericResult {
         this.errorInfo = errorInfo;
     }
 
-    public String getErrorCode() {
+    public Integer getErrorCode() {
         return errorCode;
     }
 
-    public void setErrorCode(String errorCode) {
+    public void setErrorCode(Integer errorCode) {
         this.errorCode = errorCode;
     }
 
