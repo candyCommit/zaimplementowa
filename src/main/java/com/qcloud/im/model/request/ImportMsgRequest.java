@@ -1,5 +1,6 @@
 package com.qcloud.im.model.request;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.qcloud.im.model.response.MsgBodyItem;
 
@@ -9,6 +10,7 @@ import java.util.List;
  * @author hyh
  * @since 2021/07/29 14:25
  */
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class ImportMsgRequest extends GenericRequest {
     @JsonProperty("SyncFromOldSystem")
     private Integer syncFromOldSystem;
