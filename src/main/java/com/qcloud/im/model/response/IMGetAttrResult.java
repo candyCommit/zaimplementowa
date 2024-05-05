@@ -19,4 +19,11 @@ public class IMGetAttrResult extends GenericResult {
     public void setUserAttrs(List<UserAttrItem> userAttrs) {
         this.userAttrs = userAttrs;
     }
+
+    @Override
+    public String toString() {
+        return "IMGetAttrResult{" +
+                "userAttrs=" + userAttrs +
+                '}';
+    }
 }
