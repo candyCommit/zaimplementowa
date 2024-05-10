@@ -15,11 +15,8 @@ public class AddFriendItem {
     @JsonProperty("Remark")
     private String remark;
 
-    @JsonProperty("RemarkTime")
-    private Integer remarkTime;
-
     @JsonProperty("GroupName")
-    private List<String> groupName;
+    private String groupName;
 
     @JsonProperty("AddSource")
     private String addSource;
@@ -27,24 +24,15 @@ public class AddFriendItem {
     @JsonProperty("AddWording")
     private String addWording;
 
-    @JsonProperty("AddTime")
-    private Integer addTime;
-
-    @JsonProperty("CustomItem")
-    private List<CustomItem> CustomItemList;
-
     public AddFriendItem() {
     }
 
-    public AddFriendItem(String toAccount, String remark, Integer remarkTime, List<String> groupName, String addSource, String addWording, Integer addTime, List<CustomItem> customItemList) {
+    public AddFriendItem(String toAccount, String remark, String groupName, String addSource, String addWording) {
         this.toAccount = toAccount;
         this.remark = remark;
-        this.remarkTime = remarkTime;
         this.groupName = groupName;
         this.addSource = addSource;
         this.addWording = addWording;
-        this.addTime = addTime;
-        CustomItemList = customItemList;
     }
 
     public String getToAccount() {
@@ -63,19 +51,11 @@ public class AddFriendItem {
         this.remark = remark;
     }
 
-    public Integer getRemarkTime() {
-        return remarkTime;
-    }
-
-    public void setRemarkTime(Integer remarkTime) {
-        this.remarkTime = remarkTime;
-    }
-
-    public List<String> getGroupName() {
+    public String getGroupName() {
         return groupName;
     }
 
-    public void setGroupName(List<String> groupName) {
+    public void setGroupName(String groupName) {
         this.groupName = groupName;
     }
 
@@ -93,21 +73,5 @@ public class AddFriendItem {
 
     public void setAddWording(String addWording) {
         this.addWording = addWording;
-    }
-
-    public Integer getAddTime() {
-        return addTime;
-    }
-
-    public void setAddTime(Integer addTime) {
-        this.addTime = addTime;
-    }
-
-    public List<CustomItem> getCustomItemList() {
-        return CustomItemList;
-    }
-
-    public void setCustomItemList(List<CustomItem> customItemList) {
-        CustomItemList = customItemList;
     }
 }
