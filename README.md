@@ -1,101 +1,54 @@
-# 腾讯云 IM 服务端 SDK Java 版
+# Tencent Cloud IM Server SDK in Java
 
 [![license](https://img.shields.io/github/license/doocs/qcloud-im-server-sdk-java?color=42b883&style=flat-square)](./LICENSE)
 
-## API 清单
+## Installation and Getting Started
 
-### 1. 帐号管理
+### 1. Maven Configuration
 
-- [x] 导入单个帐号
-- [x] 导入多个帐号
-- [x] 删除帐号
-- [x] 查询帐号
-- [x] 失效帐号登录状态
-- [x] 查询帐号在线状态
+Add the Maven dependency:
 
-### 2. 单聊消息
+```xml
+<dependency>
+  <groupId>io.github.doocs</groupId>
+  <artifactId>im-server-sdk-java</artifactId>
+  <version>0.0.2</version>
+</dependency>
+```
 
-- [x] 单发单聊消息
-- [x] 批量发单聊消息
-- [x] 导入单聊消息
-- [x] 查询单聊消息
-- [x] 撤回单聊消息
-- [x] 设置单聊消息已读
-- [x] 查询单聊未读消息计数
+### 2. Getting Started
 
-### 3. 全员推送
+Here is a quick teaser of an application using IM SDK in Java:
 
-- [x] 全员推送
-- [x] 设置应用属性名称
-- [x] 获取应用属性名称
-- [x] 获取用户属性
-- [x] 设置用户属性
-- [x] 删除用户属性
-- [x] 获取用户标签
-- [x] 添加用户标签
-- [x] 删除用户标签
-- [x] 删除用户所有标签
+```java
+public class Main {
+    public static void main(String[] args) {
+        // type your sdkAppId here
+        long appId = 1400554812;
+        
+        // type your adminUserId here
+        String identifier = "test";
+        
+        // type your applicationKey here
+        String key = "60c6c5925f3ae52c7325ac5a8ec78e44c056d1dd84d54e12ffa39911267a2a70";
+        
+        // create ImClient instance
+        IMClient client = IMClient.getInstance(appId, identifier, key);
 
-### 4. 资料管理
-
-- [x] 设置资料
-- [x] 拉取资料
-
-### 5. 关系链管理
-
-- [x] 添加好友
-- [x] 导入好友
-- [x] 更新好友
-- [x] 删除好友
-- [x] 删除所有好友
-- [x] 校验好友
-- [x] 拉取好友
-- [x] 拉取指定好友
-- [x] 添加黑名单
-- [x] 删除黑名单
-- [x] 拉取黑名单
-- [x] 校验黑名单
-- [x] 添加分组
-- [x] 删除分组
-- [x] 拉取分组
-
-### 6. 群组管理
-
-- [x] 获取 App 中的所有群组
-- [x] 创建群组
-- [x] 获取群详细资料
-- [x] 获取群成员详细资料
-- [x] 修改群基础资料
-- [x] 增加群成员
-- [ ] 删除群成员
-- [ ] 修改群成员资料
-- [ ] 解散群组
-- [ ] 获取用户所加入的群组
-- [ ] 查询用户在群组中的身份
-- [ ] 批量禁言和取消禁言
-- [ ] 获取被禁言群成员列表
-- [ ] 获取被禁言群成员列表
-- [ ] 在群组中发送系统通知
-- [ ] 转让群主
-- [ ] 撤回群消息
-- [ ] 导入群基础资料
-- [ ] 导入群消息
-- [ ] 导入群成员
-- [x] 设置成员未读消息计数
-- [x] 撤回指定用户发送的消息
-- [x] 拉取群历史消息
-- [x] 获取直播群在线人数
-
-### 7. 全局禁言管理
-
-- [x] 设置全局禁言
-- [x] 查询全局禁言
-
-### 8. 运营管理
-
-- [x] 拉取运营数据
-- [x] 下载最近消息记录
-- [x] 获取服务器 IP 地址
+        // import account
+        AccountImportRequest request = new AccountImportRequest();
+        request.setFaceUrl("https://avatars.githubusercontent.com/u/21008209?v=4");
+        request.setIdentifier("ylb");
+        request.setNick("nickname");
+        try {
+            AccountImportResult result = client.account.accountImport(request);
+            System.out.println(result);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
+```
 
 ## License
 
