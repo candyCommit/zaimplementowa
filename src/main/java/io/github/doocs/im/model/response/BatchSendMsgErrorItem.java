@@ -11,7 +11,7 @@ public class BatchSendMsgErrorItem {
     private String toAccount;
 
     @JsonProperty("ErrorCode")
-    private String errorCode;
+    private Integer errorCode;
 
     public String getToAccount() {
         return toAccount;
@@ -21,11 +21,11 @@ public class BatchSendMsgErrorItem {
         this.toAccount = toAccount;
     }
 
-    public String getErrorCode() {
+    public Integer getErrorCode() {
         return errorCode;
     }
 
-    public void setErrorCode(String errorCode) {
+    public void setErrorCode(Integer errorCode) {
         this.errorCode = errorCode;
     }
 
@@ -33,7 +33,7 @@ public class BatchSendMsgErrorItem {
     public String toString() {
         return "BatchSendMsgErrorItem{" +
                 "toAccount='" + toAccount + '\'' +
-                ", errorCode='" + errorCode + '\'' +
+                ", errorCode=" + errorCode +
                 '}';
     }
 }
